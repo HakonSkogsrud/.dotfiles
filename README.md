@@ -5,12 +5,12 @@ organizational directories.
 
 ```text
 shared/                # Cross-platform apps: nvim, opencode, codex
-simple-setup/          # Standalone Linux package: Bash, Ghostty, VSCodium
+simple-setup/          # Standalone Linux package: Bash, Emacs, Ghostty, VSCodium
 mac-work/              # Work Mac: nvim overlay, emacs, zsh, git, vscode, alacritty, ghostty, herdr, lazygit
 linux-home/common/     # Home Linux: codex skill, zsh, emacs, herdr, zed, ssh, vscode, obsidian, firefox
 linux-home/gnome/      # GNOME: gtk, vscode, obsidian
 linux-home/kde/        # KDE: vscode, konsole, obsidian
-linux-home/cosmic/     # COSMIC: emacs, obsidian, vscodium
+linux-home/cosmic/     # COSMIC: obsidian, vscodium
 not-in-use/            # Archived configurations
 omarchy/               # Separate, optional Omarchy setup
 ```
