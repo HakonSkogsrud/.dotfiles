@@ -1,0 +1,77 @@
+/* Dark surfaces sampled from the native COSMIC app reference. */
+body.theme-dark {
+  --background-primary: #1b1b1b;
+  --background-primary-alt: #272727;
+  --background-secondary: #272727;
+  --background-secondary-alt: #2a2a2a;
+  --background-modifier-hover: #303030;
+  --background-modifier-active-hover: #363636;
+  --background-modifier-border: #303030;
+  --background-modifier-border-hover: #3d3d3e;
+  --background-modifier-border-focus: #686868;
+
+  --text-normal: #dadada;
+  --text-muted: #adadad;
+  --text-faint: #858585;
+  --accent-h: 0;
+  --accent-s: 0%;
+  --accent-l: 64%;
+  --text-on-accent: #1b1b1b;
+
+  --tab-container-background: var(--background-primary);
+  --tab-background-active: #2a2a2a;
+  --tab-outline-color: transparent;
+  --titlebar-background: var(--background-primary);
+  --titlebar-background-focused: var(--background-primary);
+  --cosmic-tab-indicator: #969696;
+  --header-height: 40px;
+
+  --nav-item-background-active: #363636;
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-radius: 8px;
+  --divider-color: var(--background-modifier-border);
+  --code-background: var(--background-primary-alt);
+  --status-bar-background: var(--background-secondary);
+  --status-bar-border-color: var(--background-modifier-border);
+}
+
+.theme-dark .mod-left-split {
+  background-color: var(--background-primary);
+}
+
+.theme-dark .mod-left-split .workspace-tabs > .workspace-tab-header-container {
+  margin-inline: 8px;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 0;
+  background-color: var(--background-secondary);
+}
+
+.theme-dark .mod-left-split .workspace-tabs > .workspace-tab-container {
+  margin: 0 8px 8px;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  background-color: var(--background-secondary);
+}
+
+.theme-dark .mod-root .workspace-tab-header-inner::after {
+  display: none;
+}
+
+.theme-dark .mod-root .workspace-tab-header.is-active {
+  background-color: var(--tab-background-active);
+  border-radius: 7px 7px 0 0;
+  border-bottom: 3px solid var(--cosmic-tab-indicator);
+}
+
+.theme-dark .mod-root .workspace-tab-header.is-active::before,
+.theme-dark .mod-root .workspace-tab-header.is-active::after {
+  display: none;
+}
+
+body.theme-dark:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  background-color: var(--background-primary);
+}
+
+body.theme-dark:not(.is-mobile) .workspace-split.mod-primary-split > .workspace-leaf-resize-handle {
+  --divider-color: transparent;
+}

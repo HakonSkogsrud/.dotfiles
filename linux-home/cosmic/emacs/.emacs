@@ -6,7 +6,7 @@
 (scroll-bar-mode -1)
 (menu-bar-mode -1)
 (add-to-list 'default-frame-alist
-             '(font . "FantasqueSansM Nerd Font Mono-14"))
+             '(font . "FantasqueSansM Nerd Font Mono-13"))
 
 ;; Comfortable editing
 (cua-mode 1)
@@ -36,6 +36,30 @@
              '("melpa" . "https://melpa.org/packages/"))
 (use-package doom-themes
   :ensure t)
+
+;; Match the native COSMIC dark palette while keeping Doom's syntax faces.
+(defun my/cosmic-dark-theme-faces (theme &optional _no-confirm no-enable)
+  "Apply COSMIC's dark colors after loading and enabling THEME."
+  (when (and (eq theme 'doom-sourcerer) (not no-enable))
+    (let ((faces
+           '((default ((t (:background "#1b1b1b" :foreground "#e7e7e7"))))
+             (fringe ((t (:background "#1b1b1b"))))
+             (line-number ((t (:background "#1b1b1b" :foreground "#969696"))))
+             (line-number-current-line
+              ((t (:background "#2a2a2a" :foreground "#e7e7e7" :weight bold))))
+             (hl-line ((t (:background "#2a2a2a"))))
+             (mode-line
+              ((t (:background "#232323" :foreground "#bcbcbc" :box nil))))
+             (mode-line-buffer-id
+              ((t (:foreground "#dadada" :weight semibold))))
+             (mode-line-inactive
+              ((t (:background "#1b1b1b" :foreground "#969696" :box nil))))
+             (vertical-border ((t (:foreground "#404040")))))))
+      (apply #'custom-theme-set-faces theme faces)
+      (dolist (face faces)
+        (custom-theme-recalc-face (car face))))))
+
+(advice-add 'load-theme :after #'my/cosmic-dark-theme-faces)
 
 (use-package gnome-dark-style
   :ensure t
@@ -86,7 +110,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(package-selected-packages '(doom-themes envrc gnome-dark-style nix-mode)))
+ '(package-selected-packages nil))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
