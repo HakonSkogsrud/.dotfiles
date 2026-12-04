@@ -1,12 +1,11 @@
 {
   // Window
   "window.commandCenter": false,
-  "window.customTitleBarVisibility": "never",
   "window.menuBarVisibility": "toggle",
   "window.title": "${activeEditorShort}",
   "window.titleBarStyle": "native",
   "window.zoomLevel": 0.2,
-  "workbench.activityBar.location": "hidden",
+  "workbench.activityBar.location": "top",
   "workbench.browser.showInTitleBar": false,
   "workbench.editor.editorActionsLocation": "hidden",
   "workbench.experimental.modernUI": false,
@@ -27,6 +26,8 @@
   "editor.multiCursorModifier": "ctrlCmd",
   "editor.overviewRulerBorder": false,
   "editor.overviewRulerLanes": 0,
+  "editor.padding.top": 16,
+  "editor.renderLineHighlight": "line",
   "editor.renderWhitespace": "none",
   "editor.scrollbar.horizontal": "hidden",
   "editor.scrollbar.horizontalScrollbarSize": 6,
@@ -96,12 +97,12 @@
   "window.autoDetectColorScheme": true,
   "workbench.colorTheme": "Dark Modern",
   "workbench.preferredDarkColorTheme": "Dark Modern",
-  "workbench.preferredLightColorTheme": "Dark Modern",
+  "workbench.preferredLightColorTheme": "Light Modern",
   // Theme colors
   "workbench.colorCustomizations": {
     // Dark KDE palette.
     "[Dark Modern]": {
-      "editor.background": "#141618",
+      "editor.background": "#1B1E20",
       "editor.foreground": "#D8DCE2",
       "editor.lineHighlightBorder": "#00000000",
       "editor.selectionBackground": "#1E5774",
@@ -110,28 +111,28 @@
       "editorGroupHeader.tabsBorder": "#00000000",
       "focusBorder": "#3DAEE9",
       "foreground": "#D8DCE2",
-      "list.activeSelectionBackground": "#30343a",
+      "list.activeSelectionBackground": "#3D444A",
       "list.activeSelectionForeground": "#D8DCE2",
-      "list.inactiveSelectionBackground": "#30343a",
+      "list.inactiveSelectionBackground": "#3D444A",
       "list.inactiveSelectionForeground": "#D8DCE2",
-      "panel.background": "#1E2228",
-      "panel.border": "#30343A",
+      "panel.background": "#24292F",
+      "panel.border": "#00000000",
       "panelTitle.activeBorder": "#00000000",
       "panelTitle.activeForeground": "#BFC3CA",
-      "sideBar.background": "#1E2228",
-      "sideBar.border": "#30343A",
+      "sideBar.background": "#24292F",
+      "sideBar.border": "#3E444B",
       "sideBar.foreground": "#D8DCE2",
       "sideBarSectionHeader.background": "#1E2228",
-      "tab.activeBackground": "#141618",
+      "tab.activeBackground": "#1B1E20",
       "tab.activeBorder": "#00000000",
-      "tab.activeBorderTop": "#00000000",
-      "tab.activeForeground": "#d8dce2",
+      "tab.activeBorderTop": "#659AC4",
+      "tab.activeForeground": "#D8DCE2",
       "tab.border": "#00000000",
       "tab.inactiveBackground": "#24292F",
-      "tab.inactiveForeground": "#969da6",
+      "tab.inactiveForeground": "#969DA6",
       "tab.unfocusedActiveBorder": "#00000000",
-      "tab.unfocusedActiveBorderTop": "#00000000",
-      "terminal.background": "#1E2228",
+      "tab.unfocusedActiveBorderTop": "#454B53",
+      "terminal.background": "#24292F",
       "terminal.foreground": "#D8DCE2"
     },
     "[Light Modern]": {
@@ -166,5 +167,6 @@
     "terminalOverviewRuler.border": "#00000000",
     "terminalOverviewRuler.cursorForeground": "#00000000",
     "terminalOverviewRuler.findMatchForeground": "#00000000"
-  }
+  },
+  "window.customTitleBarVisibility": "never"
 }
