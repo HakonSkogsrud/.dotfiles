@@ -1,0 +1,28 @@
+[250057d3-affa-4be3-a75b-20625757c14e]
+Description=Settings for brave-cinhimbnkkaeohfgghhklpknlkffjgod-Default
+decorationpolicyrule=2
+wmclass=brave
+wmclassmatch=2
+
+[74cd523a-8449-4a8b-9971-152f1794b441]
+Description=Settings for firefox
+decorationpolicyrule=2
+wmclass=firefox
+wmclassmatch=1
+
+[9420a253-6788-44c3-a51b-7bdca25a4202]
+Description=Application settings for org.kde.konsole
+decocolor=BreezeDark2
+decocolorrule=2
+wmclass=konsole org.kde.konsole
+wmclasscomplete=true
+wmclassmatch=1
+
+[General]
+Order=9420a253-6788-44c3-a51b-7bdca25a4202,be7accc3-764a-4626-bd33-bdcd8e38e3e3,250057d3-affa-4be3-a75b-20625757c14e,74cd523a-8449-4a8b-9971-152f1794b441
+
+[be7accc3-764a-4626-bd33-bdcd8e38e3e3]
+Description=Settings for md.obsidian.Obsidian
+decorationpolicyrule=2
+wmclass=md.obsidian.Obsidian
+wmclassmatch=1

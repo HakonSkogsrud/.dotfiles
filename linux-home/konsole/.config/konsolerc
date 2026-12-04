@@ -1,0 +1,21 @@
+[Desktop Entry]
+DefaultProfile=min.profile
+
+[General]
+ConfigVersion=1
+
+[MainWindow]
+ToolBarsMovable=Enabled
+
+[Notification Messages]
+CloseAllEmptyTabs=true
+CloseSingleTab=true
+
+[TabBar]
+ExpandTabWidth=true
+SearchTabsButton=HideSearchTabsButton
+TabBarUseUserStyleSheet=true
+TabBarUserStyleSheetFile=file:///home/haaksk/.config/konsole/tabs.css
+
+[UiSettings]
+ColorScheme=

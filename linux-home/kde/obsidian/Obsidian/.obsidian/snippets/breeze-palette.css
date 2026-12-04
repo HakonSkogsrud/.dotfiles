@@ -1,0 +1,50 @@
+body.theme-light {
+  --background-primary: #f7f8fa;
+  --background-secondary: #eaedf1;
+  --titlebar-background: #e0e5eb;
+  --text-normal: #303740;
+  --text-muted: #697480;
+  --background-modifier-border: #cdd3da;
+  --nav-item-background-active: #d3dae3;
+  --text-selection: #bdd5e8;
+  --text-accent: #467da8;
+  --text-accent-hover: #39698f;
+  --interactive-accent: #467da8;
+  --text-on-accent: #fff;
+  --background-modifier-border-focus: #467da8;
+}
+
+body.theme-dark {
+  --background-primary: #1b1c1e;
+  --background-secondary: #23272c;
+  --titlebar-background: #292d33;
+  --text-normal: #d8dce2;
+  --text-muted: #969da6;
+  --background-modifier-border: #30343a;
+  --nav-item-background-active: #30343a;
+  --text-selection: #1e5774;
+  --text-accent: #659ac4;
+  --text-accent-hover: #86b4d8;
+  --interactive-accent: #659ac4;
+  --text-on-accent: #1b1c1e;
+  --background-modifier-border-focus: #3daee9;
+}
+
+body.theme-light,
+body.theme-dark {
+  --background-primary-alt: var(--background-primary);
+  --background-secondary-alt: var(--background-secondary);
+  --titlebar-background-focused: var(--titlebar-background);
+  --tab-container-background: var(--titlebar-background);
+  --tab-background-active: var(--background-primary);
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
+  --divider-color: var(--background-modifier-border);
+  --ribbon-background: var(--background-secondary);
+  --status-bar-background: var(--background-secondary);
+  --link-color: var(--text-accent);
+  --link-external-color: var(--text-accent);
+  --interactive-accent-hover: var(--text-accent-hover);
+}
