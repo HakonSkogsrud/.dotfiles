@@ -105,8 +105,8 @@
       "editor.foreground": "#D8DCE2",
       "editor.lineHighlightBorder": "#00000000",
       "editor.selectionBackground": "#1E5774",
-      // Compensate for the rendered color shift to match the native KDE header (#292C30).
-      "editorGroupHeader.tabsBackground": "#24282C",
+      // Compensate for the rendered color shift to match the native KDE title bar (#292D33 in the screenshot).
+      "editorGroupHeader.tabsBackground": "#24292F",
       "editorGroupHeader.tabsBorder": "#00000000",
       "focusBorder": "#3DAEE9",
       "foreground": "#D8DCE2",
@@ -127,7 +127,7 @@
       "tab.activeBorderTop": "#00000000",
       "tab.activeForeground": "#d8dce2",
       "tab.border": "#00000000",
-      "tab.inactiveBackground": "#24282C",
+      "tab.inactiveBackground": "#24292F",
       "tab.inactiveForeground": "#969da6",
       "tab.unfocusedActiveBorder": "#00000000",
       "tab.unfocusedActiveBorderTop": "#00000000",
