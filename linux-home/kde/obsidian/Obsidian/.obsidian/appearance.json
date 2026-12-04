@@ -1,7 +1,9 @@
 {
-  "showRibbon": false,
+  "cssTheme": "",
+  "nativeMenus": true,
   "theme": "system",
   "enabledCssSnippets": [
-    "breeze-palette"
-  ]
+    "breeze-classic"
+  ],
+  "showRibbon": false
 }
