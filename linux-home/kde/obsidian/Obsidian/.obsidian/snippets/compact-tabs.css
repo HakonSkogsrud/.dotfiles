@@ -1,0 +1,5 @@
+.workspace .workspace-tabs.mod-top > .workspace-tab-header-container {
+  --header-height: 32px;
+  --tab-width: 174px;
+  --tab-max-width: 174px;
+}
