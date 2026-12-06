@@ -52,10 +52,6 @@ body.theme-light {
   background-color: transparent;
   box-shadow: none;
 }
-.theme-light .mod-root .workspace-tab-header.is-active {
-  background-color: #ffffff;
-  box-shadow: inset 0 2px #3daee9;
-}
 .theme-light .workspace-tab-header:not(.is-active) {
   background-color: transparent;
 }
@@ -107,7 +103,8 @@ body.theme-light {
 .theme-light .mod-root .workspace-tab-header {
   margin: 0;
   padding: 0;
-  border-right: 1px solid var(--divider-color);
+  border-right: 0;
+  border-radius: 4px 4px 0 0;
   box-shadow: none;
 }
 .theme-light .mod-root .workspace-tab-header-inner {
@@ -130,7 +127,8 @@ body.theme-light {
 
 /* Keep this after the shared tab reset so the active accent takes precedence. */
 .theme-light .mod-root .workspace-tab-header.is-active {
-  box-shadow: inset 0 2px #3daee9;
+  background-color: var(--background-primary);
+  box-shadow: inset 0 2px #467da8;
 }
 
 /* Breeze Dark: openSUSE/KDE chrome with a darker document surface. */
@@ -188,10 +186,6 @@ body.theme-dark {
   background-color: transparent;
   box-shadow: none;
 }
-.theme-dark .mod-root .workspace-tab-header.is-active {
-  background-color: #232629;
-  box-shadow: inset 0 2px #3daee9;
-}
 .theme-dark .workspace-tab-header:not(.is-active) {
   background-color: transparent;
 }
@@ -243,7 +237,8 @@ body.theme-dark {
 .theme-dark .mod-root .workspace-tab-header {
   margin: 0;
   padding: 0;
-  border-right: 1px solid var(--divider-color);
+  border-right: 0;
+  border-radius: 4px 4px 0 0;
   box-shadow: none;
 }
 .theme-dark .mod-root .workspace-tab-header-inner {
@@ -266,7 +261,8 @@ body.theme-dark {
 
 /* Keep this after the shared tab reset so the active accent takes precedence. */
 .theme-dark .mod-root .workspace-tab-header.is-active {
-  box-shadow: inset 0 2px #3daee9;
+  background-color: var(--background-primary);
+  box-shadow: inset 0 2px #659ac4;
 }
 
 /* Keep the left sidebar continuous from the tab strip to the vault controls. */
@@ -282,7 +278,15 @@ body:is(.theme-light, .theme-dark) .mod-left-split:not(.is-collapsed) .workspace
   box-shadow: inset -1px 0 var(--divider-color);
 }
 
-/* The full-height custom borders replace Obsidian's short tab separators. */
+/* Keep document tabs quiet until hovered or selected. */
+.mod-root .workspace-tabs .workspace-tab-header:not(.is-active) {
+  color: var(--text-muted);
+}
+.mod-root .workspace-tabs .workspace-tab-header:not(.is-active):hover {
+  background-color: color-mix(in srgb, var(--text-normal) 6%, transparent);
+}
+
+/* Suppress the short document-tab separators. */
 body:is(.theme-light, .theme-dark) .workspace .mod-root .workspace-tab-header-inner::after {
   display: none;
 }
