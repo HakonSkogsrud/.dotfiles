@@ -6,7 +6,7 @@
 (scroll-bar-mode -1)
 (menu-bar-mode -1)
 (add-to-list 'default-frame-alist
-             '(font . "FantasqueSansM Nerd Font Mono-14"))
+             '(font . "FantasqueSansM Nerd Font Mono-12"))
 
 ;; Comfortable editing
 (cua-mode 1)
