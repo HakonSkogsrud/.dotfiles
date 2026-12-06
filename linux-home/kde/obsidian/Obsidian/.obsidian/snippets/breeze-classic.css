@@ -1,35 +1,36 @@
 /* Adapted from not-in-use/obsidian-kde-theme; matches KDE VS Code. Base: Obsidian default. */
 body.theme-light {
-  --background-primary: #ffffff;
-  --background-primary-alt: #ffffff;
-  --background-secondary: #e0e5eb;
-  --background-secondary-alt: #e0e5eb;
+  --background-primary: #f7f8fa;
+  --background-primary-alt: #f7f8fa;
+  --background-secondary: #eaedf1;
+  --background-secondary-alt: #eaedf1;
   --titlebar-background: #e0e5eb;
   --titlebar-background-focused: #e0e5eb;
   --tab-container-background: #e0e5eb;
-  --tab-background-active: #ffffff;
+  --tab-background-active: #f7f8fa;
   --ribbon-background: #e0e5eb;
-  --status-bar-background: #eff0f1;
-  --text-normal: #232629;
-  --text-muted: #616569;
+  --status-bar-background: #eaedf1;
+  --text-normal: #303740;
+  --text-muted: #697480;
   --text-faint: #767a7d;
   --text-accent: #1478a8;
   --text-accent-hover: #10658e;
   --interactive-accent: #3daee9;
   --interactive-accent-hover: #2b9ed8;
-  --text-on-accent: #232629;
+  --text-on-accent: #303740;
   --color-accent: #3daee9;
   --color-accent-hsl: 201, 80%, 58%;
   --text-selection: #c2e0f5;
-  --background-modifier-border: #d3d7cf;
+  --background-modifier-border: #d3dae3;
   --background-modifier-border-hover: #b9bdbf;
   --background-modifier-border-focus: #3daee9;
-  --background-modifier-hover: #e6e8ea;
-  --background-modifier-active-hover: #d3d7da;
-  --divider-color: #d3d7cf;
-  --nav-item-background-active: #e0e3e5;
-  --nav-item-background-hover: #e6e8ea;
-  --nav-item-color-active: #232629;
+  --background-modifier-hover: #e3e5e7;
+  --background-modifier-active-hover: #d3dae3;
+  --divider-color: #d3dae3;
+  --nav-item-background-active: #d3dae3;
+  --nav-item-background-hover: #e3e5e7;
+  --nav-item-color: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
   --nav-item-radius: 3px;
   --tab-radius: 0;
   --tab-radius-active: 0;
@@ -42,9 +43,12 @@ body.theme-light {
 .theme-light .titlebar-inner,
 .theme-light .workspace-ribbon.mod-left,
 .theme-light .workspace-tab-header-container,
-.theme-light .workspace-tabs.mod-top-left-space,
-.theme-light .nav-header {
+.theme-light .workspace-tabs.mod-top-left-space {
   background-color: var(--tab-container-background);
+  box-shadow: none;
+}
+.theme-light .nav-header {
+  background-color: var(--background-secondary);
   box-shadow: none;
 }
 .theme-light .sidebar-toggle-button,
@@ -55,17 +59,10 @@ body.theme-light {
 .theme-light .workspace-tab-header:not(.is-active) {
   background-color: transparent;
 }
-.theme-light .nav-file-title.is-active {
-  background-color: #e0e3e5;
-  color: #232629;
-}
-.theme-light .nav-files-container:focus-within .nav-file-title.is-active {
-  background-color: #d3d7da;
-}
 .theme-light .status-bar {
-  background-color: #eff0f1;
-  color: #616569;
-  border-color: #d3d7cf;
+  background-color: var(--background-secondary);
+  color: var(--text-muted);
+  border-color: var(--divider-color);
   box-shadow: none;
 }
 
@@ -134,18 +131,18 @@ body.theme-light {
 /* Breeze Dark: openSUSE/KDE chrome with a darker document surface. */
 /* Dark chrome compensates for the RGB shift measured between Obsidian and the native title bar. */
 body.theme-dark {
-  --background-primary: #232629;
-  --background-primary-alt: #232629;
-  --background-secondary: #242930;
-  --background-secondary-alt: #242930;
+  --background-primary: #1c1f23;
+  --background-primary-alt: var(--background-primary);
+  --background-secondary: #24282d;
+  --background-secondary-alt: var(--background-secondary);
   --titlebar-background: #242930;
   --titlebar-background-focused: #242930;
   --tab-container-background: #242930;
-  --tab-background-active: #232629;
+  --tab-background-active: var(--background-primary);
   --ribbon-background: #242930;
-  --status-bar-background: #2d3439;
-  --text-normal: #eff0f1;
-  --text-muted: #bdc3c7;
+  --status-bar-background: var(--background-secondary);
+  --text-normal: #d8dce2;
+  --text-muted: #969da6;
   --text-faint: #9da3a8;
   --text-accent: #3daee9;
   --text-accent-hover: #72c4ef;
@@ -161,9 +158,10 @@ body.theme-dark {
   --background-modifier-hover: #3d4349;
   --background-modifier-active-hover: #3d5968;
   --divider-color: #4d5257;
-  --nav-item-background-active: #3b4248;
-  --nav-item-background-hover: #3d4349;
-  --nav-item-color-active: #eff0f1;
+  --nav-item-background-active: #343b44;
+  --nav-item-background-hover: #292c30;
+  --nav-item-color: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
   --nav-item-radius: 3px;
   --tab-radius: 0;
   --tab-radius-active: 0;
@@ -176,9 +174,12 @@ body.theme-dark {
 .theme-dark .titlebar-inner,
 .theme-dark .workspace-ribbon.mod-left,
 .theme-dark .workspace-tab-header-container,
-.theme-dark .workspace-tabs.mod-top-left-space,
-.theme-dark .nav-header {
+.theme-dark .workspace-tabs.mod-top-left-space {
   background-color: var(--tab-container-background);
+  box-shadow: none;
+}
+.theme-dark .nav-header {
+  background-color: var(--background-secondary);
   box-shadow: none;
 }
 .theme-dark .sidebar-toggle-button,
@@ -189,17 +190,10 @@ body.theme-dark {
 .theme-dark .workspace-tab-header:not(.is-active) {
   background-color: transparent;
 }
-.theme-dark .nav-file-title.is-active {
-  background-color: #3b4248;
-  color: #eff0f1;
-}
-.theme-dark .nav-files-container:focus-within .nav-file-title.is-active {
-  background-color: #3d5968;
-}
 .theme-dark .status-bar {
-  background-color: #2d3439;
-  color: #bdc3c7;
-  border-color: #4d5257;
+  background-color: var(--status-bar-background);
+  color: var(--text-muted);
+  border-color: var(--divider-color);
   box-shadow: none;
 }
 
@@ -265,7 +259,24 @@ body.theme-dark {
   box-shadow: inset 0 2px #659ac4;
 }
 
-/* Keep the left sidebar continuous from the tab strip to the vault controls. */
+/* Compensate for the dark RGB shift in the rendered Places surface and selection. */
+body.theme-dark .mod-left-split {
+  --background-secondary: #1e2329;
+  --background-secondary-alt: var(--background-secondary);
+  --nav-item-background-active: #282e36;
+}
+
+/* Use Dolphin’s Places surface throughout the left dock, including its chrome. */
+body:is(.theme-light, .theme-dark) .mod-left-split {
+  --tab-container-background: var(--background-secondary);
+  --vault-profile-background: var(--background-secondary);
+  background-color: var(--background-secondary);
+}
+.mod-left-split .workspace-leaf-content[data-type="file-explorer"],
+.mod-left-split .workspace-sidedock-vault-profile {
+  background-color: var(--background-secondary);
+}
+
 body:is(.theme-light, .theme-dark) .mod-left-split .workspace-tab-header-container {
   border-bottom-color: transparent;
 }
@@ -275,7 +286,7 @@ body:is(.theme-light, .theme-dark) .workspace-split.mod-primary-split .workspace
 
 /* Draw the divider inside the sidebar tab strip so it stays visible. */
 body:is(.theme-light, .theme-dark) .mod-left-split:not(.is-collapsed) .workspace-tab-header-container {
-  box-shadow: inset -1px 0 var(--divider-color);
+  box-shadow: inset -1px 0 var(--divider-color), inset 0 -1px var(--divider-color);
 }
 
 /* Keep document tabs quiet until hovered or selected. */
