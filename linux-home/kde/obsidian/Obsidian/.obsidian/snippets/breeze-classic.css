@@ -124,7 +124,7 @@ body.theme-light {
 
 /* Keep this after the shared tab reset so the active accent takes precedence. */
 .theme-light .mod-root .workspace-tab-header.is-active {
-  background-color: var(--background-primary);
+  background-color: var(--nordic-view-background);
   box-shadow: inset 0 2px #467da8;
 }
 
@@ -255,8 +255,8 @@ body.theme-dark {
 
 /* Keep this after the shared tab reset so the active accent takes precedence. */
 .theme-dark .mod-root .workspace-tab-header.is-active {
-  background-color: var(--background-primary);
-  box-shadow: inset 0 2px #659ac4;
+  background-color: var(--nordic-view-background);
+  box-shadow: inset 0 2px #467da8;
 }
 
 /* Compensate for the dark RGB shift in the rendered Places surface and selection. */
@@ -309,4 +309,32 @@ body:is(.theme-light, .theme-dark) .mod-left-split .workspace-tab-header-contain
 
 body:is(.theme-light, .theme-dark) .mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
   background-color: transparent;
+}
+
+/* Dolphin's Colors:View background, scoped to Markdown document surfaces. */
+body.theme-light {
+  --nordic-view-background: #f7f8fa;
+  --nordic-code-background: #eaedf1;
+}
+body.theme-dark {
+  /* Calibrated against Dolphin's #1c1f23 in Plasma's dark rendering. */
+  --nordic-view-background: #15191d;
+  --nordic-code-background: #292c30;
+}
+.mod-root .workspace-leaf-content[data-type="markdown"] {
+  --background-primary: var(--nordic-view-background);
+}
+.mod-root .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view) {
+  --code-background: var(--nordic-code-background);
+  background-color: var(--nordic-view-background);
+}
+
+/* Open Markdown directly below the document tabs. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
+  display: none;
+}
+
+/* Keep LiveSync status in the status bar while working in Markdown. */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .livesync-status {
+  display: none !important;
 }

@@ -4,9 +4,8 @@
 (setq inhibit-startup-screen t)
 (tool-bar-mode -1)
 (scroll-bar-mode -1)
-(menu-bar-mode -1)
-(add-to-list 'default-frame-alist
-             '(font . "FantasqueSansM Nerd Font Mono-12"))
+(menu-bar-mode 1)
+(add-to-list 'default-frame-alist '(font . "Noto Sans Mono-11"))
 
 ;; Comfortable editing
 (cua-mode 1)
@@ -36,6 +35,19 @@
              '("melpa" . "https://melpa.org/packages/"))
 (use-package doom-themes
   :ensure t)
+
+(defun my/align-editor-colors (theme)
+  "Match the editor background, text, and selection for THEME to VSCodium."
+  (pcase (pcase theme
+           ('modus-operandi '("#F7F8FA" "#303740" "#D5DCE5"))
+           ('doom-sourcerer '("#1C1F23" "#D8DCE2" "#343B44")))
+    (`(,background ,foreground ,selection)
+     (custom-theme-set-faces
+      theme
+      `(default ((t (:background ,background :foreground ,foreground))) t)
+      `(region ((t (:background ,selection :foreground ,foreground))) t)))))
+
+(add-hook 'enable-theme-functions #'my/align-editor-colors)
 
 (use-package gnome-dark-style
   :ensure t

@@ -25,3 +25,19 @@ shopt -s histappend
 
 export EDITOR="nvim"
 export PATH="/home/haaksk/.local/bin:$PATH"
+
+if [[ $- == *i* ]]; then
+    export VIRTUAL_ENV_DISABLE_PROMPT=1
+
+    bash_prompt_context() {
+        local branch
+        if branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null); then
+            printf ' [%s]' "$branch"
+        fi
+        if [[ -n ${VIRTUAL_ENV:-} ]]; then
+            printf ' (%s)' "${VIRTUAL_ENV##*/}"
+        fi
+    }
+
+    PS1='\[\e[36m\]\u@\h\[\e[39m\] \w$(bash_prompt_context) \$ '
+fi

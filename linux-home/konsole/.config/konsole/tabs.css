@@ -1,34 +1,26 @@
+QTabBar {
+    qproperty-drawBase: false;
+    /* Use the terminal colour for the one-pixel gutter below the tabs. */
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 palette(button), stop: 0.96 palette(button),
+        stop: 0.961 palette(base), stop: 1 palette(base));
+}
+
 QTabBar::tab {
-    background: #292D33;
-    color: #B9C9CE;
-    min-width: 150px;
-    min-height: 28px;
-    padding: 4px 12px;
+    background-color: palette(button);
+    min-height: 29px;
+    padding: 0 12px;
     border: none;
-    border-bottom: 1px solid transparent;
+    border-top: 1px solid transparent;
 }
 
 QTabBar::tab:selected {
-    color: #FFFFFF;
-    border: none;
-    border-bottom: 1px solid #49616B;
-}
-
-QTabBar::tab:!selected {
-    color: #B9C9CE;
-    border: none;
-    border-bottom: 1px solid transparent;
+    background-color: palette(base);
+    border-top-color: #467DA8;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
 }
 
 QTabWidget::pane {
-    border: none;
-}
-
-QTabWidget::tab-bar {
-    border: none;
-}
-
-QTabBar {
-    background: #292D33;
     border: none;
 }

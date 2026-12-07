@@ -4,7 +4,13 @@ DefaultProfile=min.profile
 [General]
 ConfigVersion=1
 
+[LightDarkTheme]
+DarkThemeProfile=Nordic Dark
+LightThemeProfile=Nordic Light
+SyncProfileWithSystemTheme=true
+
 [MainWindow]
+MenuBar=Enabled
 ToolBarsMovable=Enabled
 
 [Notification Messages]
@@ -12,10 +18,8 @@ CloseAllEmptyTabs=true
 CloseSingleTab=true
 
 [TabBar]
-ExpandTabWidth=true
 SearchTabsButton=HideSearchTabsButton
+TabBarPosition=Top
 TabBarUseUserStyleSheet=true
 TabBarUserStyleSheetFile=file:///home/haaksk/.config/konsole/tabs.css
-
-[UiSettings]
-ColorScheme=
+TabBarVisibility=ShowTabBarWhenNeeded

@@ -1,11 +1,3 @@
-# SPDX-FileCopyrightText: Andrew Lake <jamboarder@gmail.com>
-# SPDX-FileCopyrightText: Marco Martin <notmart@gmail.com>
-# SPDX-FileCopyrightText: Nate Graham <nate@kde.org>
-# SPDX-FileCopyrightText: Noah Davis <noahadvs@gmail.com>
-# SPDX-FileCopyrightText: Neal Gompa <ngompa@kde.org>
-# SPDX-FileCopyrightText: David Redondo <kde@david-redondo.de>
-# SPDX-License-Identifier: LGPL-2.0-or-later
-
 [ColorEffects:Disabled]
 Color=56,56,56
 ColorAmount=0
@@ -126,11 +118,12 @@ ForegroundVisited=155,89,182
 
 [General]
 ColorScheme=BreezeLight2
-Name=Breeze Light 2
+Name=breeze nordic
 shadeSortColumn=true
 
 [KDE]
-contrast=4
+contrast=1
+frameContrast=0.1
 
 [WM]
 activeBackground=224,229,235

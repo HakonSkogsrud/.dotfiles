@@ -1,5 +1,5 @@
 {
-    "window.autoDetectColorScheme": false,
+    "window.autoDetectColorScheme": true,
     "window.commandCenter": false,
     "window.customTitleBarVisibility": "windowed",
     "window.density.editorTabHeight": "default",
@@ -7,8 +7,7 @@
     "window.menuStyle": "custom",
     "window.title": "${activeEditorShort}",
     "window.titleBarStyle": "native",
-    "window.zoomLevel": 0.5,
-
+    "window.zoomLevel": 0.4,
     "workbench.activityBar.location": "bottom",
     "workbench.browser.showInTitleBar": false,
     "workbench.colorTheme": "GitHub Light Colorblind (Beta)",
@@ -21,9 +20,7 @@
     "workbench.preferredDarkColorTheme": "GitHub Dark Colorblind (Beta)",
     "workbench.preferredLightColorTheme": "GitHub Light Colorblind (Beta)",
     "workbench.statusBar.visible": false,
-
     "breadcrumbs.enabled": false,
-
     "editor.folding": false,
     "editor.fontSize": 13,
     "editor.formatOnSave": true,
@@ -42,10 +39,8 @@
     "editor.scrollbar.verticalScrollbarSize": 0,
     "editor.selectionClipboard": false,
     "editor.stickyScroll.enabled": false,
-
     "explorer.confirmDelete": false,
     "explorer.confirmDragAndDrop": false,
-
     "files.associations": {
         "*.conf.j2": "ini",
         "*.hwdb.j2": "ini",
@@ -58,13 +53,10 @@
     },
     "files.autoSave": "afterDelay",
     "files.autoSaveWhenNoErrors": true,
-
     "git.autofetch": true,
     "git.confirmSync": false,
     "git.enableSmartCommit": true,
-
     "scm.diffDecorations": "none",
-
     "terminal.integrated.allowChords": false,
     "terminal.integrated.commandsToSkipShell": [
         "workbench.action.terminal.fontZoomIn",
@@ -82,10 +74,8 @@
         }
     },
     "terminal.integrated.sendKeybindingsToShell": false,
-
     "python.analysis.typeCheckingMode": "basic",
     "python.defaultInterpreterPath": "/usr/bin/python3",
-
     "chat.disableAIFeatures": true,
     "chat.instructionsFilesLocations": {
         "README.md": true
@@ -95,13 +85,10 @@
         "git commit": true,
         "git push": true
     },
-
     "security.workspace.trust.untrustedFiles": "open",
-
     "telemetry.editStats.enabled": false,
     "telemetry.feedback.enabled": false,
     "telemetry.telemetryLevel": "off",
-
     "workbench.colorCustomizations": {
         "[GitHub Light Colorblind (Beta)]": {
             "activityBar.activeBorder": "#467DA8",

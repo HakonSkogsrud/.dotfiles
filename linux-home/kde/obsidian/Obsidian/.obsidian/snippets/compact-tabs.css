@@ -1,5 +1,14 @@
+.workspace {
+  --compact-tab-height: 32px;
+}
+
 .workspace .workspace-tabs.mod-top > .workspace-tab-header-container {
-  --header-height: 32px;
+  --header-height: var(--compact-tab-height);
   --tab-width: 174px;
   --tab-max-width: 174px;
+}
+
+/* Join the sidebar tab strip to the resize divider at the same height. */
+.workspace .mod-left-split:not(.is-collapsed) > .workspace-leaf-resize-handle {
+  --divider-vertical-height: calc(100% - var(--compact-tab-height));
 }
