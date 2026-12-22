@@ -1,5 +1,5 @@
 [Appearance]
-ColorScheme=Nordic Light
+ColorScheme=Breeze
 Font=Hack,11,-1,7,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 LineSpacing=1
 
@@ -11,7 +11,7 @@ Command=/bin/bash
 Name=Nordic Light
 Parent=FALLBACK/
 TerminalColumns=110
-TerminalMargin=6
+TerminalMargin=4
 TerminalRows=30
 
 [Scrolling]

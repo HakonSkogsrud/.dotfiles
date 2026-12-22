@@ -1,20 +1,20 @@
 [Background]
-Color=247,248,250
+Color=255,255,255
 
 [Foreground]
-Color=48,55,64
+Color=36,36,36
 
 [BackgroundIntense]
-Color=247,248,250
+Color=255,255,255
 
 [ForegroundIntense]
-Color=48,55,64
+Color=36,36,36
 
 [BackgroundFaint]
-Color=247,248,250
+Color=255,255,255
 
 [ForegroundFaint]
-Color=105,116,128
+Color=120,120,120
 
 [Color0]
 Color=48,55,64

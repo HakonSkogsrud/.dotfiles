@@ -1,34 +1,34 @@
 /* Adapted from not-in-use/obsidian-kde-theme; matches KDE VS Code. Base: Obsidian default. */
 body.theme-light {
-  --background-primary: #f7f8fa;
-  --background-primary-alt: #f7f8fa;
-  --background-secondary: #eaedf1;
-  --background-secondary-alt: #eaedf1;
-  --titlebar-background: #e0e5eb;
-  --titlebar-background-focused: #e0e5eb;
-  --tab-container-background: #e0e5eb;
-  --tab-background-active: #f7f8fa;
-  --ribbon-background: #e0e5eb;
-  --status-bar-background: #eaedf1;
-  --text-normal: #303740;
-  --text-muted: #697480;
-  --text-faint: #767a7d;
-  --text-accent: #1478a8;
-  --text-accent-hover: #10658e;
+  --background-primary: #ffffff;
+  --background-primary-alt: #ffffff;
+  --background-secondary: #ffffff;
+  --background-secondary-alt: #ffffff;
+  --titlebar-background: #ffffff;
+  --titlebar-background-focused: #ffffff;
+  --tab-container-background: #ffffff;
+  --tab-background-active: #ffffff;
+  --ribbon-background: #ffffff;
+  --status-bar-background: #ffffff;
+  --text-normal: #242424;
+  --text-muted: #787878;
+  --text-faint: #787878;
+  --text-accent: #347ea4;
+  --text-accent-hover: #316c8a;
   --interactive-accent: #3daee9;
-  --interactive-accent-hover: #2b9ed8;
-  --text-on-accent: #303740;
+  --interactive-accent-hover: #4db4eb;
+  --text-on-accent: #000000;
   --color-accent: #3daee9;
   --color-accent-hsl: 201, 80%, 58%;
-  --text-selection: #c2e0f5;
-  --background-modifier-border: #d3dae3;
-  --background-modifier-border-hover: #b9bdbf;
+  --text-selection: #d0ecfa;
+  --background-modifier-border: #d8d8d8;
+  --background-modifier-border-hover: #b9b9b9;
   --background-modifier-border-focus: #3daee9;
-  --background-modifier-hover: #e3e5e7;
-  --background-modifier-active-hover: #d3dae3;
-  --divider-color: #d3dae3;
-  --nav-item-background-active: #d3dae3;
-  --nav-item-background-hover: #e3e5e7;
+  --background-modifier-hover: #ededed;
+  --background-modifier-active-hover: #d0ecfa;
+  --divider-color: #d8d8d8;
+  --nav-item-background-active: #d0ecfa;
+  --nav-item-background-hover: #ededed;
   --nav-item-color: var(--text-normal);
   --nav-item-color-active: var(--text-normal);
   --nav-item-radius: 3px;
@@ -125,7 +125,7 @@ body.theme-light {
 /* Keep this after the shared tab reset so the active accent takes precedence. */
 .theme-light .mod-root .workspace-tab-header.is-active {
   background-color: var(--nordic-view-background);
-  box-shadow: inset 0 2px #467da8;
+  box-shadow: inset 0 2px #347ea4;
 }
 
 /* Breeze Dark: openSUSE/KDE chrome with a darker document surface. */
@@ -313,8 +313,8 @@ body:is(.theme-light, .theme-dark) .mod-left-split .workspace-tab-header-contain
 
 /* Dolphin's Colors:View background, scoped to Markdown document surfaces. */
 body.theme-light {
-  --nordic-view-background: #f7f8fa;
-  --nordic-code-background: #eaedf1;
+  --nordic-view-background: #ffffff;
+  --nordic-code-background: #ededed;
 }
 body.theme-dark {
   /* Calibrated against Dolphin's #1c1f23 in Plasma's dark rendering. */

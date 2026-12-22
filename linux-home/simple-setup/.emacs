@@ -5,7 +5,7 @@
 (tool-bar-mode -1)
 (scroll-bar-mode -1)
 (menu-bar-mode 1)
-(add-to-list 'default-frame-alist '(font . "Noto Sans Mono-11"))
+(add-to-list 'default-frame-alist '(font . "BitstromWera Nerd Font Mono-11"))
 
 ;; Comfortable editing
 (cua-mode 1)

@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Sync the matching light or dark app palettes with KDE, once."""
+import argparse
+import colorsys
+import configparser
+import difflib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import tempfile
+
+HOME = Path.home()
+
+
+def scheme_path(name):
+    if not name:
+        return HOME / ".config/kdeglobals"
+    path = Path(name).expanduser()
+    if path.is_file():
+        return path
+    for root in (HOME / ".local/share", Path("/usr/local/share"), Path("/usr/share")):
+        path = root / "color-schemes" / (name.removesuffix(".colors") + ".colors")
+        if path.is_file():
+            return path
+    raise ValueError(f"Cannot find KDE scheme {name}")
+
+
+def rgb(color):
+    return bytes.fromhex(color[1:])
+
+
+def mix(a, b, weight):
+    return "#" + bytes(round(x + (y-x)*weight) for x, y in zip(rgb(a), rgb(b))).hex()
+
+
+def luminance(color):
+    def linear(c):
+        c /= 255
+        return c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4
+    return sum(linear(c)*w for c, w in zip(rgb(color), (.2126, .7152, .0722)))
+
+
+def contrast(a, b):
+    lo, hi = sorted((luminance(a), luminance(b)))
+    return (hi + .05) / (lo + .05)
+
+
+class Palette:
+    def __init__(self, path):
+        config = configparser.ConfigParser(interpolation=None, strict=False, delimiters=("=",))
+        with path.open() as file:
+            config.read_file(file)
+
+        def color(group, key="BackgroundNormal", fallback=None):
+            value = config.get("Colors:" + group, key, fallback=None)
+            if value is None:
+                if fallback:
+                    return fallback
+                raise ValueError(f"Missing Colors:{group} {key} in {path}")
+            channels = bytes(map(int, value.split(",")))
+            if len(channels) not in (3, 4):
+                raise ValueError(f"Invalid KDE color {value}")
+            return "#" + channels[:3].hex()
+
+        self.view = color("View")
+        self.text = color("View", "ForegroundNormal")
+        self.window = color("Window")
+        self.header = color("Header", fallback=self.window)
+        self.accent = color("View", "DecorationFocus", color("Selection"))
+        self.dark = luminance(self.view) < luminance(self.text)
+        self.mode = "dark" if self.dark else "light"
+        # Plasma sometimes omits ColorScheme or rewrites the selection color.
+        self.nordic = (self.view, self.window, self.header, self.text, self.accent) in (
+            ("#f7f8fa", "#eaedf1", "#e0e5eb", "#303740", "#3daee9"),
+            ("#f7f8fa", "#eaedf1", "#e0e5eb", "#303740", "#467da8"),
+            ("#1c1f23", "#24282d", "#292d33", "#d8dce2", "#3daee9"),
+            ("#1c1f23", "#24282d", "#292d33", "#d8dce2", "#659ac4"),
+        )
+        self.muted = color("View", "ForegroundInactive", mix(self.window, self.text, .65))
+        self.border = mix(self.window, self.text, .18)
+        self.hover = mix(self.window, self.text, .08)
+        self.selection = mix(self.window, self.accent, .24)
+        self.link = next((c for i in range(21)
+                          if contrast(c := mix(self.accent, self.text, i/20), self.view) >= 4.5),
+                         self.text)
+
+    def tuned(self, default, light, dark):
+        if self.nordic:
+            return "#" + (dark if self.dark else light)
+        return default
+
+
+def obsidian(source, p):
+    # Keep the existing two sets of layout rules, including the dark dock overrides.
+    t = p.tuned
+    border = t(p.border, "d3dae3", "4d5257")
+    accent = t(p.accent, "3daee9", "3daee9")
+    header = t(p.header, "e0e5eb", "242930")
+    h, l, s = colorsys.rgb_to_hls(*(x/255 for x in rgb(accent)))
+    values = {
+        "background-primary": p.view,
+        "background-primary-alt": p.view,
+        "background-secondary": p.window,
+        "background-secondary-alt": p.window,
+        "titlebar-background": header,
+        "titlebar-background-focused": header,
+        "tab-container-background": header,
+        "tab-background-active": p.view,
+        "ribbon-background": header,
+        "status-bar-background": p.window,
+        "text-normal": p.text,
+        "text-muted": p.muted,
+        "text-faint": t(p.muted, "767a7d", "9da3a8"),
+        "text-accent": t(p.link, "1478a8", "3daee9"),
+        "text-accent-hover": t(mix(p.link, p.text, .2), "10658e", "72c4ef"),
+        "interactive-accent": accent,
+        "interactive-accent-hover": t(mix(accent, p.view, .08), "2b9ed8", "2b9ed8"),
+        "text-on-accent": t(max(("#ffffff", "#000000"), key=lambda c: contrast(c, accent)),
+                            "303740", "232629"),
+        "color-accent": accent,
+        "color-accent-hsl": "201, 80%, 58%" if p.nordic else f"{h*360:.0f}, {s:.0%}, {l:.0%}",
+        "text-selection": t(p.selection, "c2e0f5", "264f63"),
+        "background-modifier-border": border,
+        "background-modifier-border-hover": t(mix(p.window, p.text, .32), "b9bdbf", "697077"),
+        "background-modifier-border-focus": accent,
+        "background-modifier-hover": t(p.hover, "e3e5e7", "3d4349"),
+        "background-modifier-active-hover": t(p.selection, "d3dae3", "3d5968"),
+        "divider-color": border,
+        "nav-item-background-active": t(p.selection, "d3dae3", "343b44"),
+        "nav-item-background-hover": t(p.hover, "e3e5e7", "292c30"),
+        "nordic-view-background": t(p.view, "f7f8fa", "15191d"),
+        "nordic-code-background": t(p.window if p.window != p.view else p.hover,
+                                    "eaedf1", "292c30"),
+    }
+
+    def block(match):
+        colors = values.copy()
+        if ".mod-left-split" in match[0]:
+            colors.update({"background-secondary": t(p.window, "eaedf1", "1e2329"),
+                           "nav-item-background-active": t(p.selection, "d3dae3", "282e36")})
+        return re.sub(r"(--([\w-]+):\s*)(#[\da-fA-F]{6}|[\d, %]+)(?=;)",
+                      lambda m: m[1] + colors.get(m[2], m[3]), match[0])
+
+    selector = rf"body\.theme-{p.mode}(?: \.mod-left-split)?\s*\{{[^}}]*\}}"
+    result, count = re.subn(selector, block, source)
+    if count < 2:
+        raise ValueError("Missing Obsidian palette blocks")
+    tab = rf"(\.theme-{p.mode} [^{{\n]+\.is-active\s*\{{[^}}]*inset 0 2px )#\w+"
+    return re.sub(tab, lambda m: m[1] + t(p.link, "467da8", "467da8"), result)
+
+
+def vscodium(source, p):
+    t = p.tuned
+    groups = [
+        (t(p.link, "467da8", "659ac4"), "activityBar.activeBorder focusBorder"),
+        (t(p.window, "f0f2f5", "232629"), "activityBar.background sideBar.background sideBarSectionHeader.background"),
+        (t(p.text, "303740", "d5d9df"), "activityBar.foreground icon.foreground list.activeSelectionForeground "
+         "list.inactiveSelectionForeground menu.foreground menu.selectionForeground menubar.selectionForeground "
+         "sideBar.foreground statusBar.foreground tab.activeForeground tab.unfocusedActiveForeground titleBar.activeForeground"),
+        (t(p.muted, "697480", "b8bfc8"), "activityBar.inactiveForeground descriptionForeground "
+         "tab.inactiveForeground tab.unfocusedInactiveForeground titleBar.inactiveForeground"),
+        (p.view, "editor.background editorGroup.emptyBackground tab.activeBackground tab.activeBorder "
+         "tab.unfocusedActiveBackground tab.unfocusedActiveBorder"),
+        (p.text, "editor.foreground"),
+        (t(p.border, "d5d9df", "353a40"), "editorGroup.border editorGroupHeader.tabsBorder panel.border "
+         "sideBar.border tab.activeBorderTop tab.unfocusedActiveBorderTop titleBar.border"),
+        (t(p.header, "e7eaee", "23282d"), "editorGroupHeader.tabsBackground tab.inactiveBackground tab.unfocusedInactiveBackground"),
+        (t(p.selection, "d5dce5", "343b44"), "list.activeSelectionBackground list.inactiveSelectionBackground "
+         "menu.selectionBackground menubar.selectionBackground"),
+        (t(p.hover, "e3e5e7", "292c30"), "list.hoverBackground tab.hoverBackground tab.unfocusedHoverBackground"),
+        (t(p.window, "dde2e8", "292d33"), "menu.background"),
+        (t(p.window, "eaedf1", "1e2329"), "panel.background"),
+        (t(p.view, "f7f8fa", "15191d"), "statusBar.background statusBar.noFolderBackground"),
+        (t(p.header, "e1e6ec", "242930"), "titleBar.activeBackground titleBar.inactiveBackground"),
+    ]
+    colors = {key: value.upper() for value, keys in groups for key in keys.split()}
+    settings = json.loads(source)
+    name = "[" + settings[f"workbench.preferred{p.mode.title()}ColorTheme"] + "]"
+    target = settings["workbench.colorCustomizations"][name]
+    target.update(colors)
+    # Change only the existing color strings. Preserve whitespace and unrelated edits.
+    pattern = re.escape(json.dumps(name)) + r"\s*:\s*\{[^{}]*\}"
+    def block(m):
+        return re.sub(r'("([^"]+)"\s*:\s*")(#\w+)"',
+                      lambda v: v[1] + colors.get(v[2], v[3]) + '"', m[0])
+    result = re.sub(pattern, block, source)
+    if json.loads(result) != settings:
+        raise ValueError(f"Unexpected VSCodium color settings for {name}")
+    return result
+
+
+def konsole(source, p):
+    for base, color in (("Background", p.view), ("Foreground", p.text)):
+        for suffix in ("", "Intense", "Faint"):
+            value = p.muted if base + suffix == "ForegroundFaint" else color
+            pattern = rf"(\[{base}{suffix}\]\nColor=)[\d,]+"
+            source, count = re.subn(pattern, lambda m: m[1] + ",".join(map(str, rgb(value))), source)
+            if count != 1:
+                raise ValueError(f"Missing or duplicate Konsole {base}{suffix}")
+    return source
+
+
+def nvim(source, p):
+    flavour = "mocha" if p.dark else "latte"
+    def block(m):
+        body = m[0]
+        if p.dark:
+            # Mocha originally inherits its text color from Catppuccin.
+            body = re.sub(r'\n +text = "#\w+", -- kde-theme-sync', "", body)
+            if not p.nordic and "text =" not in body:
+                body = body.replace("{", '{\n          text = "' + p.text + '", -- kde-theme-sync')
+        else:
+            body = re.sub(r'text = "#\w+"', f'text = "{p.text}"', body)
+        blue = p.tuned(p.link, "535f6e", "9ab8d7")
+        return re.sub(r'blue = "#\w+"', f'blue = "{blue}"', body)
+    result, count = re.subn(flavour + r" = \{[^{}]*\}", block, source)
+    if count != 1:
+        raise ValueError(f"Missing or duplicate Catppuccin {flavour} overrides")
+    return result
+
+
+def main():
+    apps = {"obsidian": ("Obsidian/.obsidian/snippets/breeze-classic.css", obsidian),
+            "vscodium": (".config/VSCodium/User/settings.json", vscodium),
+            "konsole": (".local/share/konsole/Nordic {mode}.colorscheme", konsole),
+            "nvim": (".config/nvim/lua/plugins/theme.lua", nvim)}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scheme", help="KDE scheme name or file (default: active kdeglobals)")
+    parser.add_argument("--dry-run", action="store_true", help="show diffs without writing")
+    parser.add_argument("--app", action="append", choices=apps, help="limit to one app (repeatable)")
+    args = parser.parse_args()
+    path = scheme_path(args.scheme)
+    p = Palette(path)
+    print(f"{path} ({p.mode})  view {p.view}  window {p.window}  accent {p.accent}")
+    changes = {}
+    for app in dict.fromkeys(args.app or apps):
+        template, render = apps[app]
+        relative = template.format(mode=p.mode.title())
+        target = (HOME / relative).resolve(strict=True)
+        old = target.read_text()
+        new = render(old, p)
+        if old == new:
+            print(f"{app} unchanged")
+        elif args.dry_run:
+            print("".join(difflib.unified_diff(old.splitlines(True), new.splitlines(True),
+                                               relative, relative, n=1)))
+        else:
+            changes[relative] = target, old, new
+
+    if not changes:
+        return
+    root = HOME / ".local/state/kde-theme-sync"
+    root.mkdir(parents=True, exist_ok=True)
+    backup = Path(tempfile.mkdtemp(dir=root))
+    print(f"Backup: {backup}")
+    for relative, (target, old, new) in changes.items():
+        dest = backup / relative
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(target, dest)
+    for relative, (target, old, new) in changes.items():
+        with tempfile.NamedTemporaryFile(mode="w", dir=target.parent, delete=False) as file:
+            temp = Path(file.name)
+            file.write(new)
+        try:
+            shutil.copymode(target, temp)
+            if target.read_text() != old:
+                raise ValueError(f"{target} changed during sync")
+            os.replace(temp, target)
+            print(f"Updated {relative}")
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, configparser.Error) as error:
+        raise SystemExit(f"kde-theme-sync: {error}")

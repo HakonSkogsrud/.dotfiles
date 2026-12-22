@@ -5,8 +5,8 @@ DefaultProfile=min.profile
 ConfigVersion=1
 
 [LightDarkTheme]
-DarkThemeProfile=Nordic Dark
-LightThemeProfile=Nordic Light
+DarkThemeProfile=min
+LightThemeProfile=min
 SyncProfileWithSystemTheme=true
 
 [MainWindow]

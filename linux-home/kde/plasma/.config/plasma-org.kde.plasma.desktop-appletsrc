@@ -19,8 +19,8 @@ immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][23][Applets][24][Configuration]
-popupHeight=509
-popupWidth=647
+popupHeight=540
+popupWidth=688
 
 [Containments][23][Applets][24][Configuration][ConfigDialog]
 DialogHeight=540
@@ -49,8 +49,8 @@ immutability=1
 lastScreen=0
 location=4
 plugin=org.kde.plasma.systemtray
-popupHeight=432
-popupWidth=432
+popupHeight=447
+popupWidth=447
 wallpaperplugin=org.kde.image
 
 [Containments][23][Applets][28][Applets][29]
@@ -123,6 +123,10 @@ plugin=org.kde.plasma.bluetooth
 immutability=1
 plugin=org.kde.plasma.brightness
 
+[Containments][23][Applets][28][Applets][48]
+immutability=1
+plugin=org.kde.plasma.mediacontroller
+
 [Containments][23][Applets][28][ConfigDialog]
 DialogHeight=630
 DialogWidth=810
@@ -138,13 +142,13 @@ immutability=1
 plugin=org.kde.plasma.digitalclock
 
 [Containments][23][Applets][38][Configuration]
-popupHeight=451
+popupHeight=466
 popupWidth=560
 
 [Containments][23][Applets][38][Configuration][Appearance]
 autoFontAndSize=false
 fontFamily=Noto Sans
-fontSize=8
+fontSize=9
 fontStyleName=Regular
 fontWeight=400
 showDate=false
@@ -162,7 +166,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][23][Applets][46][Configuration][General]
-launchers=preferred://browser,preferred://filemanager,applications:org.kde.konsole.desktop,applications:brave-cinhimbnkkaeohfgghhklpknlkffjgod-Default.desktop,applications:obsidian.desktop,applications:vscodium.desktop
+launchers=preferred://browser,preferred://filemanager,applications:org.kde.konsole.desktop,applications:brave-cinhimbnkkaeohfgghhklpknlkffjgod-Default.desktop,applications:obsidian.desktop,applications:vscodium.desktop,applications:emacs.desktop,applications:io.github.CyberTimon.RapidRAW.desktop
 showOnlyCurrentActivity=false
 showOnlyCurrentDesktop=false
 
@@ -187,8 +191,17 @@ location=0
 plugin=org.kde.plasma.folder
 wallpaperplugin=org.kde.image
 
+[Containments][43][ConfigDialog]
+DialogHeight=630
+DialogWidth=810
+
+[Containments][43][Wallpaper][org.kde.color][General]
+Color=67,67,74
+
 [Containments][43][Wallpaper][org.kde.image][General]
-Image=/home/haaksk/Pictures/Wallpapers/wallhaven-9d9kzw.png
+Color=57,73,94
+Image=/home/haaksk/Pictures/Wallpapers/hub/bc2ba1f07b055d4a9b224fe2c4ba388ac5d51f38.jpg
+SlidePaths=/usr/share/wallpapers/
 
 [Containments][44]
 ItemGeometries-3440x1440=
@@ -202,7 +215,7 @@ plugin=org.kde.plasma.folder
 wallpaperplugin=org.kde.image
 
 [Containments][44][Wallpaper][org.kde.image][General]
-Image=/home/haaksk/Pictures/Wallpapers/wallhaven-9d9kzw.png
+Image=/home/haaksk/Pictures/Wallpapers/hub/bc2ba1f07b055d4a9b224fe2c4ba388ac5d51f38.jpg
 
 [ScreenMapping]
 itemsOnDisabledScreens=

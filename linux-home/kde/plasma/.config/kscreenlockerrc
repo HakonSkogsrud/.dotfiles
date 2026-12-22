@@ -1,3 +1,6 @@
+[Daemon]
+Timeout=30
+
 [Greeter][Wallpaper][org.kde.image][General]
-Image=/home/haaksk/Pictures/Wallpapers/wallhaven-9d9kzw.png
-PreviewImage=/home/haaksk/Pictures/Wallpapers/wallhaven-9d9kzw.png
+Image=/home/haaksk/Pictures/Wallpapers/f1a3a9dd4526ccee9ba3e112c123c62dfd6ffcb9.jpg
+PreviewImage=/home/haaksk/Pictures/Wallpapers/f1a3a9dd4526ccee9ba3e112c123c62dfd6ffcb9.jpg

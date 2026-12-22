@@ -11,7 +11,7 @@ Command=/bin/bash
 Name=Nordic Dark
 Parent=FALLBACK/
 TerminalColumns=130
-TerminalMargin=6
+TerminalMargin=4
 TerminalRows=37
 
 [Scrolling]
